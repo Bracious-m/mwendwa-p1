@@ -1,0 +1,12 @@
+blessed-palace-quarters/
+│
+├── database.py          ← write 1st
+├── app.py               ← write 2nd
+├── requirements.txt     ← write 3rd
+│
+├── templates/
+│   └── index.html       ← write 4th
+│
+└── static/
+    ├── style.css        ← write 5th
+    └── app.js           ← write 6th

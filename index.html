@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>{{ business.name }}</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <h1>{{ business.name }}</h1>
+    <p>📞 {{ business.phone }} | {{ business.tagline }}</p>
+  </header>
+
+  <!-- NAV BAR -->
+  <nav class="navbar">
+    <button class="nav-btn active" data-tab="dashboard">📊 Dashboard</button>
+    <button class="nav-btn" data-tab="sale">💰 Record Sale</button>
+    <button class="nav-btn" data-tab="stock">📦 Stock In</button>
+    <button class="nav-btn" data-tab="products">🛒 Add Product</button>
+    <button class="nav-btn" data-tab="reports">📈 Weekly Report</button>
+    <button class="nav-btn" data-tab="alerts">⚠️ Low Stock</button>
+  </nav>
+
+  <main>
+    <!-- DASHBOARD -->
+    <section id="dashboard" class="tab active">
+      <h2>Dashboard</h2>
+      <div class="cards">
+        <div class="card"><span id="todaySales">0</span><small>Today (KES)</small></div>
+        <div class="card"><span id="weekSales">0</span><small>This Week (KES)</small></div>
+        <div class="card"><span id="prodCount">0</span><small>Products</small></div>
+      </div>
+    </section>
+
+    <!-- RECORD SALE -->
+    <section id="sale" class="tab">
+      <h2>Record a Sale</h2>
+      <select id="saleProduct"></select>
+      <input id="saleQty" type="number" placeholder="Quantity" min="1">
+      <input id="saleCustomer" placeholder="Customer (optional)">
+      <button onclick="recordSale()">Save Sale</button>
+      <p id="saleResult"></p>
+    </section>
+
+    <!-- STOCK IN -->
+    <section id="stock" class="tab">
+      <h2>Stock In (New Delivery)</h2>
+      <select id="stockProduct"></select>
+      <input id="stockQty" type="number" placeholder="Quantity" min="1">
+      <input id="stockNote" placeholder="Note (e.g. Supplier name)">
+      <button onclick="stockIn()">Add Stock</button>
+      <p id="stockResult"></p>
+    </section>
+
+    <!-- ADD PRODUCT -->
+    <section id="products" class="tab">
+      <h2>Add Product</h2>
+      <input id="pName" placeholder="Product name">
+      <select id="pCategory">
+        <option>Water</option><option>Soda</option><option>Juice</option>
+      </select>
+      <input id="pUnit" placeholder="Unit (crate/bottle)">
+      <input id="pBuy" type="number" placeholder="Buying price">
+      <input id="pSell" type="number" placeholder="Selling price">
+      <input id="pStock" type="number" placeholder="Opening stock">
+      <button onclick="addProduct()">Add Product</button>
+      <p id="prodResult"></p>
+    </section>
+
+    <!-- WEEKLY REPORT -->
+    <section id="reports" class="tab">
+      <h2>Weekly Sales</h2>
+      <button onclick="loadWeekly()">Refresh</button>
+      <table id="weeklyTable"></table>
+    </section>
+
+    <!-- LOW STOCK -->
+    <section id="alerts" class="tab">
+      <h2>⚠️ Low Stock Alerts</h2>
+      <div id="lowStock"></div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

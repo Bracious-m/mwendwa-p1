@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Login — {{ business.name }}</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="login-box">
+    <h1>{{ business.name }}</h1>
+    <p>📞 {{ business.phone }}</p>
+    <h2>Owner Login</h2>
+    <input id="phone" placeholder="Phone (e.g. 0729525344)">
+    <input id="password" type="password" placeholder="Password">
+    <button onclick="doLogin()">Login</button>
+    <p id="msg"></p>
+  </div>
+
+  <script>
+    async function doLogin() {
+      const r = await fetch('/login', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({
+          phone: document.getElementById('phone').value,
+          password: document.getElementById('password').value
+        })
+      });
+      const d = await r.json();
+      if (d.success) window.location.href = '/';
+      else document.getElementById('msg').textContent = '❌ ' + d.error;
+    }
+  </script>
+</body>
+</html>
